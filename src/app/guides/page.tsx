@@ -89,7 +89,7 @@ export default function GuidesIndexPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {GUIDES.map(guide => {
             const colors = guideColors[guide.slug] ?? { color: '#0f3460', bg: '#eff6ff' }
-            const formattedDate = new Date(guide.publishedDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+            const formattedDate = new Date((guide.verifiedAt || guide.publishedDate) + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
             return (
               <Link
                 key={guide.slug}

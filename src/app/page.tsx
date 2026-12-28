@@ -10,6 +10,9 @@ import Link from 'next/link'
 import BottomNav from '@/components/layout/BottomNav'
 import HomeClaimHandler from '@/components/home/HomeClaimHandler'
 
+// Refresh from the database every hour; without this the build reuses old query results.
+export const revalidate = 3600
+
 const categories = [
   { name: 'Walking Downtown',     slug: 'walking-downtown',    icon: Footprints,      color: '#1e40af', bg: '#eff6ff' },
   { name: 'Farmers Market',       slug: 'farmers-market',     icon: ShoppingBasket,  color: '#65a30d', bg: '#f7fee7' },

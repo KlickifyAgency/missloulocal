@@ -4,6 +4,9 @@ import { GUIDES } from '@/lib/guides'
 import { promises as fs } from 'fs'
 import path from 'path'
 
+// Refresh from the database every hour; without this the build reuses old query results.
+export const revalidate = 3600
+
 const BASE = 'https://www.missloulocal.com'
 
 const STATIC_PAGES: MetadataRoute.Sitemap = [

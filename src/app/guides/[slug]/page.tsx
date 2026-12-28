@@ -9,6 +9,9 @@ import { placeOf } from '@/lib/place'
 import BottomNav from '@/components/layout/BottomNav'
 import { getGuide, GUIDES } from '@/lib/guides'
 
+// Refresh from the database every hour; without this the build reuses old query results.
+export const revalidate = 3600
+
 export async function generateStaticParams() {
   return GUIDES.map(g => ({ slug: g.slug }))
 }
