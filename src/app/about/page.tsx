@@ -53,7 +53,7 @@ export default function AboutPage() {
             </div>
             <div>
               <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px' }}>1,100+ Local Businesses</h3>
-              <p style={{ fontSize: '14px', color: '#64748b', margin: 0, lineHeight: 1.6 }}>From restaurants and shops to doctors and contractors — every business in Natchez, Vidalia, and the Miss-Lou region in one place.</p>
+              <p style={{ fontSize: '14px', color: '#64748b', margin: 0, lineHeight: 1.6 }}>From restaurants and shops to doctors and contractors — businesses in Natchez, Vidalia, and the Miss-Lou region in one place.</p>
             </div>
           </div>
 

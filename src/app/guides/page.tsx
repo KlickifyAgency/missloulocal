@@ -82,7 +82,7 @@ export default function GuidesIndexPage() {
           </div>
           <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0f172a', margin: '0 0 10px' }}>Natchez, MS Local Guides</h2>
           <p style={{ fontSize: '14px', color: '#64748b', margin: 0, lineHeight: 1.6, maxWidth: '320px', display: 'inline-block' }}>
-            Everything you need to know about living in and visiting the Miss-Lou area — written by locals.
+            Guides to living in and visiting the Miss-Lou area, checked against Google Maps and official sources.
           </p>
         </div>
 
