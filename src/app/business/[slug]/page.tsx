@@ -15,7 +15,7 @@ const supabase = createClient(
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const { data: biz } = await supabase.from('businesses').select('*').eq('slug', slug).single()
+  const { data: biz } = await supabase.from('businesses').select('*').eq('slug', slug).eq('is_active', true).single()
   if (!biz) return { title: 'Business Not Found' }
   const place = placeOf(biz)
   const city = place.city + ', ' + place.state
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function BusinessPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const { data: biz } = await supabase.from('businesses').select('*, categories(name, slug, color)').eq('slug', slug).single()
+  const { data: biz } = await supabase.from('businesses').select('*, categories(name, slug, color)').eq('slug', slug).eq('is_active', true).single()
   if (!biz) notFound()
 
   const stars = biz.google_rating ? Math.round(biz.google_rating) : 0
