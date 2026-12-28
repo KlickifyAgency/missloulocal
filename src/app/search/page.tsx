@@ -38,6 +38,12 @@ export default function SearchPage() {
     }, 400)
   }
 
+  // A shared or bookmarked /search?q=... link runs its search on arrival.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('q')
+    if (q) handleSearch(q.slice(0, 80))
+  }, [])
+
   function takeMeThere(address: string) {
     if (!address) return
     window.open('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(address), '_blank')
