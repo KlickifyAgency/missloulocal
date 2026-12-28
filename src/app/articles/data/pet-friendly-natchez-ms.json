@@ -50,5 +50,13 @@
   "slug": "pet-friendly-natchez-ms",
   "topic_category": "living",
   "published_at": "2026-08-14T08:00:10.429Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/pet-friendly-natchez-ms.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/devereaux-shields-house/",
+    "https://visitnatchez.org/listing/glenfield/",
+    "https://visitnatchez.org/listing/red-carpet-inn/",
+    "https://www.nps.gov/natc/planyourvisit/basicinfo.htm"
+  ]
 }

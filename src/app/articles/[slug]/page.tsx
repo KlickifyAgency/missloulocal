@@ -5,6 +5,8 @@ import { ArrowLeft, Calendar, ExternalLink } from 'lucide-react'
 import BottomNav from '@/components/layout/BottomNav'
 import { promises as fs } from 'fs'
 import path from 'path'
+import ToursCard from '@/components/ToursCard'
+import { TOUR_FAQ, showsTours } from '@/lib/tours'
 
 export const revalidate = 3600
 
@@ -14,6 +16,7 @@ type Article = {
   slug: string; title: string; h1: string; meta_description: string
   intro: string; sections: Section[]; faqs: FAQ[]; keywords: string[]
   topic_category: string; published_at: string
+  verified_at?: string; sources?: string[]; image?: string
 }
 
 async function getArticle(slug: string): Promise<Article | null> {
@@ -55,6 +58,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: a.meta_description,
       url: 'https://www.missloulocal.com/articles/' + a.slug,
       siteName: 'MissLouLocal',
+      images: [a.image || '/og.jpg'],
       locale: 'en_US',
       type: 'article',
     },
@@ -67,6 +71,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!a) notFound()
 
   const published = new Date(a.published_at)
+  const updated = a.verified_at ? new Date(a.verified_at + 'T12:00:00Z') : published
+  const tours = showsTours(a.slug)
+  const faqs = tours ? [TOUR_FAQ, ...(a.faqs ?? [])] : a.faqs ?? []
 
   const articleLd = {
     '@context': 'https://schema.org',
@@ -75,17 +82,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     description: a.meta_description,
     url: 'https://www.missloulocal.com/articles/' + slug,
     datePublished: published.toISOString(),
-    dateModified: published.toISOString(),
+    dateModified: updated.toISOString(),
+    ...(a.image && { image: a.image }),
+    ...(a.sources?.length && { citation: a.sources }),
     keywords: (a.keywords ?? []).join(', '),
     author: { '@type': 'Organization', name: 'MissLouLocal', url: 'https://www.missloulocal.com' },
     publisher: { '@type': 'Organization', name: 'MissLouLocal', url: 'https://www.missloulocal.com' },
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.missloulocal.com/articles/' + slug },
   }
 
-  const faqLd = a.faqs?.length ? {
+  const faqLd = faqs.length ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: a.faqs.map(f => ({
+    mainEntity: faqs.map(f => ({
       '@type': 'Question',
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -114,7 +123,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <Link href='/articles' style={{ width: '40px', height: '40px', minHeight: 0, backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           <ArrowLeft size={20} color='white' strokeWidth={2} />
         </Link>
-        <h1 style={{ fontSize: '16px', fontWeight: 700, color: 'white', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>MissLouLocal Articles</h1>
+        <div style={{ fontSize: '16px', fontWeight: 700, color: 'white', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>MissLouLocal Articles</div>
       </header>
 
       <article style={{ padding: '28px 20px 0', maxWidth: '680px', margin: '0 auto' }}>
@@ -124,12 +133,20 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <h1 style={{ fontSize: '26px', fontWeight: 800, color: '#0f172a', margin: '0 0 12px', lineHeight: 1.25 }}>{a.h1}</h1>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#94a3b8', marginBottom: '20px' }}>
           <Calendar size={12} strokeWidth={2} />
-          {formattedDate} · By MissLouLocal
+          {formattedDate} · By MissLouLocal{a.verified_at && ' · Facts checked ' + updated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
         </div>
+        {a.image && (
+          <figure style={{ margin: '0 0 24px' }}>
+            <img src={a.image.replace('https://www.missloulocal.com', '')} alt={'Illustration for: ' + a.h1} width={1200} height={630} style={{ width: '100%', height: 'auto', borderRadius: '16px', display: 'block' }} />
+            <figcaption style={{ fontSize: '12px', color: '#64748b', marginTop: '6px' }}>AI illustration</figcaption>
+          </figure>
+        )}
 
         <p style={{ fontSize: '15px', color: '#334155', lineHeight: 1.75, margin: '0 0 32px', borderLeft: '3px solid #e94560', paddingLeft: '16px' }}>
           {a.intro}
         </p>
+
+        {tours && <ToursCard />}
 
         {(a.sections ?? []).map((section, i) => (
           <section key={i} style={{ marginBottom: '32px' }}>
@@ -147,19 +164,28 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </Link>
         </div>
 
-        {a.faqs?.length > 0 && (
+        {faqs.length > 0 && (
           <section style={{ marginBottom: '32px' }}>
             <h2 style={{ fontSize: '19px', fontWeight: 700, color: '#0f172a', margin: '0 0 16px', paddingBottom: '8px', borderBottom: '1px solid #e2e8f0' }}>
               Frequently Asked Questions
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {a.faqs.map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} style={{ backgroundColor: 'white', borderRadius: '14px', padding: '16px 18px', border: '1px solid #e2e8f0' }}>
                   <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: '0 0 8px' }}>{faq.q}</h3>
                   <p style={{ fontSize: '14px', color: '#475569', margin: 0, lineHeight: 1.65 }} dangerouslySetInnerHTML={{ __html: faq.a }} />
                 </div>
               ))}
             </div>
+          </section>
+        )}
+
+        {a.sources && a.sources.length > 0 && (
+          <section style={{ marginBottom: '32px' }}>
+            <h2 style={{ fontSize: '16px', fontWeight: 700, color: '#0f172a', margin: '0 0 8px' }}>Checked against</h2>
+            <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '13px', color: '#475569', lineHeight: 1.8 }}>
+              {a.sources.map(u => <li key={u} style={{ overflowWrap: 'anywhere' }}>{u.startsWith('http') ? <a href={u} rel='noopener nofollow' target='_blank' style={{ color: '#1e40af' }}>{u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : u}</li>)}
+            </ul>
           </section>
         )}
 

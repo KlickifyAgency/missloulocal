@@ -1,5 +1,5 @@
 'use client'
-import { Home, Grid3x3, Star, CalendarDays, Navigation, Settings } from 'lucide-react'
+import { Home, Grid3x3, Star, CalendarDays, Navigation, Compass } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -9,6 +9,7 @@ const navItems = [
   { href: '/near-me',    icon: Navigation,  label: 'Near Me', special: true },
   { href: '/deals',      icon: Star,        label: 'Deals'   },
   { href: '/events',     icon: CalendarDays,label: 'Events'  },
+  { href: '/tours',      icon: Compass,     label: 'Tours'   },
 ]
 
 export default function BottomNav() {
@@ -33,10 +34,6 @@ export default function BottomNav() {
             </Link>
           )
         })}
-        <Link href='/admin' style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '3px', flex: 1, textDecoration: 'none', minHeight: 0, height: 'auto' }}>
-          <Settings size={22} strokeWidth={pathname === '/admin' ? 2.5 : 1.8} color={pathname === '/admin' ? '#0f3460' : '#94a3b8'} />
-          <span style={{ fontSize: '10px', fontWeight: 600, color: pathname === '/admin' ? '#0f3460' : '#94a3b8' }}>Admin</span>
-        </Link>
       </div>
     </nav>
   )

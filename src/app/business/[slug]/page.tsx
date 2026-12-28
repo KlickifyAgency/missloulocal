@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft, Phone, MapPin, Globe, Star, CheckCircle, Navigation } from 'lucide-react'
+import { placeOf } from '@/lib/place'
 import BottomNav from '@/components/layout/BottomNav'
 
 export const dynamic = 'force-dynamic'
@@ -16,14 +17,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const { data: biz } = await supabase.from('businesses').select('*').eq('slug', slug).single()
   if (!biz) return { title: 'Business Not Found' }
+  const place = placeOf(biz)
+  const city = place.city + ', ' + place.state
+  const base = biz.name + ', ' + city
+  const title = base.length > 48 ? base : base + (biz.phone ? ': Phone & Address' : ': Directions')
+  const description = biz.name + ' in ' + city + (biz.address ? ': ' + biz.address.replace(/, USA$/, '') : '') + '. ' + (biz.phone ? 'Call ' + biz.phone + ', get' : 'Get') + ' directions and see similar local businesses.'
   return {
-    title: biz.name + ' — Natchez, MS | MissLouLocal',
-    description: biz.description || biz.name + ' located at ' + biz.address + '. Find phone, hours, and directions on MissLouLocal — the Natchez & Miss-Lou local directory.',
+    title: { absolute: title },
+    description,
     openGraph: {
       title: biz.name + ' | MissLouLocal',
-      description: biz.description || 'Find ' + biz.name + ' on MissLouLocal — Natchez local directory',
+      description,
       url: 'https://www.missloulocal.com/business/' + biz.slug,
       siteName: 'MissLouLocal',
+      images: ['/og.jpg'],
       locale: 'en_US',
       type: 'website',
     },
@@ -41,14 +48,18 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
   const catName = (biz.categories as any)?.name || 'Local Business'
   const catSlug = (biz.categories as any)?.slug || ''
 
+  const place = placeOf(biz)
+  const { data: similar } = biz.category_id
+    ? await supabase.from('businesses').select('name, slug, address').eq('category_id', biz.category_id).ilike('address', '%' + place.city + ', ' + place.state + '%').eq('is_active', true).gt('slug', biz.slug).order('slug').limit(6)
+    : { data: [] }
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: biz.name,
-    address: { '@type': 'PostalAddress', streetAddress: biz.address, addressLocality: biz.city || 'Natchez', addressRegion: biz.state || 'MS', postalCode: biz.zip || '39120', addressCountry: 'US' },
+    address: { '@type': 'PostalAddress', streetAddress: biz.address, addressLocality: place.city, addressRegion: place.state, ...(biz.zip && { postalCode: biz.zip }), addressCountry: 'US' },
     telephone: biz.phone,
     url: biz.website,
-    ...(biz.google_rating && { aggregateRating: { '@type': 'AggregateRating', ratingValue: biz.google_rating, reviewCount: biz.google_review_count } }),
     ...(biz.latitude && { geo: { '@type': 'GeoCoordinates', latitude: biz.latitude, longitude: biz.longitude } }),
   }
 
@@ -155,6 +166,17 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
             <p style={{ fontSize: '13px', color: '#0369a1', margin: '0 0 8px' }}>Is this your business?</p>
             <Link href={'/?claim=' + biz.slug} style={{ fontSize: '14px', fontWeight: 700, color: '#0369a1', textDecoration: 'none' }}>Claim this listing for free →</Link>
           </div>
+        )}
+        {similar && similar.length > 0 && (
+          <section style={{ marginTop: '24px' }}>
+            <h2 style={{ fontSize: '17px', fontWeight: 700, color: '#0f172a', margin: '0 0 12px' }}>More {catName} in {place.city}</h2>
+            {similar.map(s => (
+              <Link key={s.slug} href={'/business/' + s.slug} style={{ display: 'block', backgroundColor: 'white', borderRadius: '14px', padding: '14px 16px', marginBottom: '10px', border: '1px solid #e2e8f0', textDecoration: 'none' }}>
+                <span style={{ display: 'block', fontSize: '15px', fontWeight: 700, color: '#0f172a' }}>{s.name}</span>
+                {s.address && <span style={{ fontSize: '13px', color: '#64748b' }}>{s.address.replace(/, USA$/, '')}</span>}
+              </Link>
+            ))}
+          </section>
         )}
       </div>
       <BottomNav />

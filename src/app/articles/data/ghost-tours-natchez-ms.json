@@ -50,5 +50,13 @@
   "slug": "ghost-tours-natchez-ms",
   "topic_category": "tourism",
   "published_at": "2026-05-22T22:00:00.000Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/ghost-tours-natchez-ms.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/glenfield/",
+    "https://visitnatchez.org/listing/magnolia-bluffs-casino/",
+    "https://visitnatchez.org/listing/natchez-city-cemetery/",
+    "https://visitnatchez.org/listing/natchez-ghost-tour/"
+  ]
 }

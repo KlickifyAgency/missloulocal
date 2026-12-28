@@ -1,8 +1,11 @@
 import { createClient } from '@supabase/supabase-js'
 import { notFound } from 'next/navigation'
+import ToursCard from '@/components/ToursCard'
+import { TOUR_FAQ, showsTours } from '@/lib/tours'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft, Phone, MapPin, ExternalLink, ChevronRight } from 'lucide-react'
+import { placeOf } from '@/lib/place'
 import BottomNav from '@/components/layout/BottomNav'
 import { getGuide, GUIDES } from '@/lib/guides'
 
@@ -23,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: guide.metaDescription,
       url: 'https://www.missloulocal.com/guides/' + slug,
       siteName: 'MissLouLocal',
+      images: ['/og.jpg'],
       locale: 'en_US',
       type: 'article',
     },
@@ -66,6 +70,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     ...businesses.filter(b => b.tier !== 'premium' && b.tier !== 'featured'),
   ]
 
+  const tours = showsTours(slug)
+  const faqs = tours ? [TOUR_FAQ, ...guide.faqs] : guide.faqs
   const publishedDate = new Date(guide.publishedDate).toISOString()
 
   const articleLd = {
@@ -75,7 +81,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     description: guide.metaDescription,
     url: 'https://www.missloulocal.com/guides/' + slug,
     datePublished: publishedDate,
-    dateModified: publishedDate,
+    dateModified: new Date(guide.verifiedAt || guide.publishedDate).toISOString(),
+    ...(guide.sources?.length && { citation: guide.sources }),
     author: { '@type': 'Organization', name: 'MissLouLocal', url: 'https://www.missloulocal.com' },
     publisher: { '@type': 'Organization', name: 'MissLouLocal', url: 'https://www.missloulocal.com' },
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.missloulocal.com/guides/' + slug },
@@ -84,7 +91,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const faqLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: guide.faqs.map(f => ({
+    mainEntity: faqs.map(f => ({
       '@type': 'Question',
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -114,13 +121,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         '@type': 'LocalBusiness',
         name: biz.name,
         url: 'https://www.missloulocal.com/business/' + biz.slug,
-        ...(biz.address && { address: { '@type': 'PostalAddress', streetAddress: biz.address, addressLocality: biz.city || 'Natchez', addressRegion: biz.state || 'MS', addressCountry: 'US' } }),
+        ...(biz.address && { address: { '@type': 'PostalAddress', streetAddress: biz.address, addressLocality: placeOf(biz).city, addressRegion: placeOf(biz).state, addressCountry: 'US' } }),
         ...(biz.phone && { telephone: biz.phone }),
       },
     })),
   } : null
 
-  const formattedDate = new Date(guide.publishedDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  const formattedDate = new Date((guide.verifiedAt || guide.publishedDate) + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', paddingBottom: '80px' }}>
@@ -133,7 +140,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <Link href='/guides' style={{ width: '40px', height: '40px', minHeight: 0, backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           <ArrowLeft size={20} color='white' strokeWidth={2} />
         </Link>
-        <h1 style={{ fontSize: '16px', fontWeight: 700, color: 'white', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>MissLouLocal Guides</h1>
+        <div style={{ fontSize: '16px', fontWeight: 700, color: 'white', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>MissLouLocal Guides</div>
       </header>
 
       <article style={{ padding: '28px 20px 0', maxWidth: '680px', margin: '0 auto' }}>
@@ -142,12 +149,14 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </div>
         <h1 style={{ fontSize: '26px', fontWeight: 800, color: '#0f172a', margin: '0 0 12px', lineHeight: 1.25 }}>{guide.h1}</h1>
         <div style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '20px' }}>
-          Updated {formattedDate} · By MissLouLocal
+          {guide.verifiedAt ? 'Facts checked' : 'Updated'} {formattedDate} · By MissLouLocal
         </div>
 
         <p style={{ fontSize: '15px', color: '#334155', lineHeight: 1.75, margin: '0 0 32px', borderLeft: '3px solid #e94560', paddingLeft: '16px' }}>
           {guide.intro}
         </p>
+
+        {tours && <ToursCard />}
 
         {guide.sections.map((section, i) => (
           <section key={i} style={{ marginBottom: '32px' }}>
@@ -201,7 +210,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
         <div style={{ backgroundColor: '#0f3460', borderRadius: '20px', padding: '24px 20px', textAlign: 'center', marginBottom: '32px' }}>
           <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.75)', margin: '0 0 16px', lineHeight: 1.6 }}>
-            See the full list of verified local businesses
+            See every local listing in this category
           </p>
           <Link
             href={guide.ctaHref}
@@ -217,7 +226,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             Frequently Asked Questions
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {guide.faqs.map((faq, i) => (
+            {faqs.map((faq, i) => (
               <div key={i} style={{ backgroundColor: 'white', borderRadius: '14px', padding: '16px 18px', border: '1px solid #e2e8f0' }}>
                 <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: '0 0 8px' }}>{faq.q}</h3>
                 <p style={{ fontSize: '14px', color: '#475569', margin: 0, lineHeight: 1.65 }}>{faq.a}</p>
@@ -225,6 +234,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             ))}
           </div>
         </section>
+
+        {guide.sources && guide.sources.length > 0 && (
+          <section style={{ marginBottom: '32px' }}>
+            <h2 style={{ fontSize: '16px', fontWeight: 700, color: '#0f172a', margin: '0 0 8px' }}>Checked against</h2>
+            <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '13px', color: '#475569', lineHeight: 1.8 }}>
+              {guide.sources.map(u => <li key={u} style={{ overflowWrap: 'anywhere' }}>{u.startsWith('http') ? <a href={u} rel='noopener nofollow' target='_blank' style={{ color: '#1e40af' }}>{u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : u}</li>)}
+            </ul>
+          </section>
+        )}
 
         <div style={{ textAlign: 'center', padding: '0 0 24px' }}>
           <Link href='/guides' style={{ fontSize: '14px', color: '#1e40af', fontWeight: 600, textDecoration: 'none' }}>

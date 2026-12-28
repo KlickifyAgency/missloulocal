@@ -54,5 +54,11 @@
   "slug": "natchez-ms-day-trips",
   "topic_category": "tourism",
   "published_at": "2026-10-16T08:00:08.516Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/natchez-ms-day-trips.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/emerald-mound/",
+    "https://www.nps.gov/natr/planyourvisit/fees.htm"
+  ]
 }

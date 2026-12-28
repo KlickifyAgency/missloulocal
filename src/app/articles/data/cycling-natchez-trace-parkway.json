@@ -46,5 +46,12 @@
   "slug": "cycling-natchez-trace-parkway",
   "topic_category": "outdoors",
   "published_at": "2026-09-30T08:00:10.425Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/cycling-natchez-trace-parkway.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/emerald-mound/",
+    "https://visitnatchez.org/listing/natchez-trace-parkway/",
+    "https://www.nps.gov/natr/index.htm"
+  ]
 }

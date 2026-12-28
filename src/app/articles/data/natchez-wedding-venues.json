@@ -46,5 +46,11 @@
   "slug": "natchez-wedding-venues",
   "topic_category": "events",
   "published_at": "2026-07-31T08:00:09.889Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/natchez-wedding-venues.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/natchez-convention-center/",
+    "https://www.dunleithhistoricinn.com/"
+  ]
 }

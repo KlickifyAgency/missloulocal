@@ -50,5 +50,12 @@
   "slug": "weekend-getaway-natchez-ms",
   "topic_category": "tourism",
   "published_at": "2026-07-03T08:00:09.654Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/weekend-getaway-natchez-ms.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/emerald-mound/",
+    "https://visitnatchez.org/listing/grand-village-of-the-natchez-indians/",
+    "https://www.nps.gov/places/emerald-mound.htm"
+  ]
 }

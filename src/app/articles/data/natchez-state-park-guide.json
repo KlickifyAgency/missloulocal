@@ -50,5 +50,10 @@
   "slug": "natchez-state-park-guide",
   "topic_category": "outdoors",
   "published_at": "2026-06-26T08:00:08.313Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/natchez-state-park-guide.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/natchez-state-park/"
+  ]
 }

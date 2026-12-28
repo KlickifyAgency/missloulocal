@@ -46,5 +46,11 @@
   "slug": "natchez-trace-parkway-visitor-guide",
   "topic_category": "tourism",
   "published_at": "2026-05-22T20:00:00.000Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/natchez-trace-parkway-visitor-guide.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/emerald-mound/",
+    "https://www.nps.gov/natc/planyourvisit/hours.htm"
+  ]
 }

@@ -50,5 +50,14 @@
   "slug": "natchez-national-historical-park",
   "topic_category": "tourism",
   "published_at": "2026-08-07T08:00:10.259Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/natchez-national-historical-park.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/fort-rosalie/",
+    "https://visitnatchez.org/listing/melrose/",
+    "https://visitnatchez.org/listing/natchez-national-historical-park/",
+    "https://visitnatchez.org/listing/william-johnson-house/",
+    "https://www.nps.gov/natc/index.htm"
+  ]
 }

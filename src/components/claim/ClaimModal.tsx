@@ -32,9 +32,10 @@ export default function ClaimModal({ businessId, businessName, onClose }: Props)
       const fd = new FormData()
       fd.append('file', await downscaleImage(photo))
       fd.append('businessId', bizId)
-      await fetch('/api/businesses/upload-photo', { method: 'POST', body: fd })
-      setPhotoUploaded(true)
-    } catch(e) {}
+      const res = await fetch('/api/businesses/upload-photo', { method: 'POST', body: fd })
+      if (res.ok) setPhotoUploaded(true)
+      else setError((await res.json()).error || 'The photo could not be saved.')
+    } catch(e) { setError('Connection error. Please try again.') }
     setPhotoUploading(false)
   }
 

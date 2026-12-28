@@ -50,5 +50,13 @@
   "slug": "stanton-hall-natchez-history",
   "topic_category": "history",
   "published_at": "2026-12-19T08:00:09.769Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/stanton-hall-natchez-history.jpg",
+  "sources": [
+    "Google Maps",
+    "https://natchezpilgrimage.com/",
+    "https://visitnatchez.org/listing/natchez-pilgrimage-tours/",
+    "https://visitnatchez.org/listing/stanton-hall/",
+    "https://visitnatchez.org/listing/the-carriage-house/"
+  ]
 }

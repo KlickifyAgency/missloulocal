@@ -50,5 +50,10 @@
   "slug": "fishing-natchez-ms-mississippi-river",
   "topic_category": "outdoors",
   "published_at": "2026-07-17T08:00:11.033Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/fishing-natchez-ms-mississippi-river.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/natchez-state-park/"
+  ]
 }

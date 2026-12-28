@@ -69,10 +69,11 @@ export default async function HomePage() {
         <header style={{ backgroundColor: 'transparent', padding: '0 20px', height: '0px', position: 'absolute', top: 0, left: 0, right: 0, zIndex: 50 }}></header>
 
         <div>
-          <img src='/hero-bg.png' alt='MissLouLocal — Natchez, MS Local Business Directory' style={{ width: '100%', height: 'auto', display: 'block' }} />
+          <img src='/hero-bg.webp' width={1200} height={800} fetchPriority='high' alt='MissLouLocal' style={{ width: '100%', height: 'auto', display: 'block' }} />
         </div>
 
         <div style={{ backgroundColor: 'white', padding: '16px 20px' }}>
+          <h1 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: '0 0 12px', textAlign: 'center' }}>Local Businesses in Natchez, MS and Vidalia, LA</h1>
           <Link href='/search' style={{ display: 'flex', alignItems: 'center', gap: '12px', backgroundColor: '#1e40af', borderRadius: '16px', padding: '0 20px', height: '56px', color: 'white', fontSize: '16px', width: '100%', minHeight: 0, textDecoration: 'none', border: 'none' }}>
             <Search size={20} strokeWidth={2} color='white' style={{ flexShrink: 0 }} />
             <span>Search {bizCount.toLocaleString()}+ local businesses...</span>

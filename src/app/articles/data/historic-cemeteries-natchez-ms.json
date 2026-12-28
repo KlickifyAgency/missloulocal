@@ -50,5 +50,11 @@
   "slug": "historic-cemeteries-natchez-ms",
   "topic_category": "history",
   "published_at": "2026-11-01T08:00:09.775Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/historic-cemeteries-natchez-ms.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/natchez-city-cemetery/",
+    "https://visitnatchez.org/listing/natchez-national-cemetery/"
+  ]
 }

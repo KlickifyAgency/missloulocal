@@ -8,9 +8,10 @@ const BASE = 'https://www.missloulocal.com'
 
 const STATIC_PAGES: MetadataRoute.Sitemap = [
   { url: BASE,                         lastModified: new Date(), changeFrequency: 'daily',   priority: 1.0 },
+  { url: BASE + '/tours',              lastModified: new Date('2026-12-28'), changeFrequency: 'monthly', priority: 0.9 },
+  { url: BASE + '/ai-info',            lastModified: new Date('2026-12-28'), changeFrequency: 'monthly', priority: 0.5 },
   { url: BASE + '/guides',             lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.9 },
   { url: BASE + '/categories',         lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.9 },
-  { url: BASE + '/deals',              lastModified: new Date(), changeFrequency: 'daily',   priority: 0.8 },
   { url: BASE + '/events',             lastModified: new Date(), changeFrequency: 'daily',   priority: 0.8 },
   { url: BASE + '/near-me',            lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.7 },
   { url: BASE + '/farmers-market',     lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.7 },
@@ -57,12 +58,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const guidePages: MetadataRoute.Sitemap = GUIDES.map(g => ({
     url: BASE + '/guides/' + g.slug,
-    lastModified: new Date(g.publishedDate),
+    lastModified: new Date(g.verifiedAt || g.publishedDate),
     changeFrequency: 'monthly' as const,
     priority: 0.85,
   }))
 
-  let articleIndex: { slug: string; published_at: string }[] = []
+  let articleIndex: { slug: string; published_at: string; verified_at?: string }[] = []
   try {
     const indexPath = path.join(process.cwd(), 'src/app/articles/data/index.json')
     articleIndex = JSON.parse(await fs.readFile(indexPath, 'utf-8'))
@@ -72,7 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: BASE + '/articles', lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.8 },
     ...articleIndex.map(a => ({
       url: BASE + '/articles/' + a.slug,
-      lastModified: new Date(a.published_at),
+      lastModified: new Date(a.verified_at || a.published_at),
       changeFrequency: 'monthly' as const,
       priority: 0.75,
     })),

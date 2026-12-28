@@ -50,5 +50,13 @@
   "slug": "best-catfish-natchez-ms",
   "topic_category": "food",
   "published_at": "2026-11-25T08:00:10.056Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/best-catfish-natchez-ms.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/fish-house/",
+    "https://visitnatchez.org/listing/malt-shop/",
+    "https://visitnatchez.org/listing/natchez-state-park/",
+    "https://visitnatchez.org/listing/red-top-seafood/"
+  ]
 }

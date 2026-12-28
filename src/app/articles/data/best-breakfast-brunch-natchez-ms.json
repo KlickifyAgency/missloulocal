@@ -50,5 +50,10 @@
   "slug": "best-breakfast-brunch-natchez-ms",
   "topic_category": "food",
   "published_at": "2026-07-24T08:00:12.561Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/best-breakfast-brunch-natchez-ms.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/glenfield/"
+  ]
 }

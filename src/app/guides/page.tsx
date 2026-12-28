@@ -5,14 +5,15 @@ import BottomNav from '@/components/layout/BottomNav'
 import { GUIDES } from '@/lib/guides'
 
 export const metadata: Metadata = {
-  title: 'Local Guides — Natchez, MS | MissLouLocal',
+  title: 'Local Guides — Natchez, MS',
   description: 'Local guides for Natchez, MS — best restaurants, things to do, walking tours, doctors, home services, and more. Updated 2026.',
   alternates: { canonical: 'https://www.missloulocal.com/guides' },
   openGraph: {
-    title: 'Local Guides — Natchez, MS | MissLouLocal',
+    title: 'Local Guides — Natchez, MS',
     description: 'Local guides for Natchez, MS — best restaurants, things to do, walking tours, doctors, home services, and more.',
     url: 'https://www.missloulocal.com/guides',
     siteName: 'MissLouLocal',
+    images: ['/og.jpg'],
     locale: 'en_US',
     type: 'website',
   },

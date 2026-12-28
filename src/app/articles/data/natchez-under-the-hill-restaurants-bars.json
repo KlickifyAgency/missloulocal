@@ -50,5 +50,13 @@
   "slug": "natchez-under-the-hill-restaurants-bars",
   "topic_category": "food",
   "published_at": "2026-11-09T08:00:11.501Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/natchez-under-the-hill-restaurants-bars.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/camp-restaurant/",
+    "https://visitnatchez.org/listing/magnolia-grill/",
+    "https://visitnatchez.org/listing/mark-twain-guesthouse/",
+    "https://visitnatchez.org/listing/under-the-hill-saloon/"
+  ]
 }

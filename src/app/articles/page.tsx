@@ -8,14 +8,15 @@ import path from 'path'
 export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: 'Local Articles — Natchez, MS | MissLouLocal',
+  title: 'Local Articles — Natchez, MS',
   description: 'In-depth local articles about Natchez, MS — history, food, attractions, living, and more. New article every Friday.',
   alternates: { canonical: 'https://www.missloulocal.com/articles' },
   openGraph: {
-    title: 'Local Articles — Natchez, MS | MissLouLocal',
+    title: 'Local Articles — Natchez, MS',
     description: 'In-depth local articles about Natchez, MS — history, food, attractions, living, and more.',
     url: 'https://www.missloulocal.com/articles',
     siteName: 'MissLouLocal',
+    images: ['/og.jpg'],
     locale: 'en_US',
     type: 'website',
   },

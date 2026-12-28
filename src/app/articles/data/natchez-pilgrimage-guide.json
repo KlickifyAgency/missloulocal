@@ -50,5 +50,12 @@
   "slug": "natchez-pilgrimage-guide",
   "topic_category": "events",
   "published_at": "2026-06-05T08:00:10.127Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/natchez-pilgrimage-guide.jpg",
+  "sources": [
+    "https://natchezpilgrimage.com/",
+    "https://visitnatchez.org/listing/magnolia-hall/",
+    "https://visitnatchez.org/listing/natchez-pilgrimage-tours/",
+    "https://www.natchezgardenclub.org/"
+  ]
 }

@@ -4,7 +4,9 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft, Phone, MapPin, Clock, CheckCircle, Star, Globe, Navigation, BookOpen, ChevronRight } from 'lucide-react'
 import { Wrench, UtensilsCrossed, HeartPulse, Car, ShoppingBag, Scissors, Scale, Building2, Church, Palette, Compass, PawPrint, Footprints, ShoppingBasket, ShoppingCart, Heart, Dumbbell, Ribbon, Pill } from 'lucide-react'
+import { placeOf } from '@/lib/place'
 import BottomNav from '@/components/layout/BottomNav'
+import ToursCard from '@/components/ToursCard'
 import CategoryClaimButton from '@/components/category/CategoryClaimButton'
 
 const categoryToGuide: Record<string, { slug: string; title: string }> = {
@@ -47,7 +49,7 @@ const categoryMeta: Record<string, { name: string; color: string; bg: string; de
   'real-estate-hotels':  { name: 'Real Estate & Hotels', color: '#ea580c', bg: '#fff7ed', description: 'Real estate agents, hotels, and lodging in Natchez, MS.' },
   'churches-faith':      { name: 'Churches & Faith',     color: '#7c3aed', bg: '#faf5ff', description: 'Churches, places of worship, and faith communities in the Miss-Lou area.' },
   'arts-education':      { name: 'Arts & Education',     color: '#f59e0b', bg: '#fffbeb', description: 'Art galleries, schools, tutoring, and educational services in Natchez, MS.' },
-  'tours-attractions':   { name: 'Tours & Attractions',  color: '#0369a1', bg: '#e0f2fe', description: 'Tours, historic sites, and attractions in Natchez, MS — the Antebellum capital of the South.' },
+  'tours-attractions':   { name: 'Tours & Attractions',  color: '#0369a1', bg: '#e0f2fe', description: 'Tours, historic sites, and attractions in Natchez, MS.' },
   'pet-services':        { name: 'Pet Services',         color: '#d97706', bg: '#fffbeb', description: 'Vets, groomers, pet stores, and animal services in the Miss-Lou area.' },
   'walking-downtown':    { name: 'Walking Downtown',     color: '#1e40af', bg: '#eff6ff', description: 'Historic downtown Natchez businesses — all walkable. Perfect for tourists and visitors.' },
   'funeral-services':    { name: 'Funeral Services',     color: '#6b7280', bg: '#f9fafb', description: 'Funeral homes and memorial services in Natchez and the Miss-Lou area.' },
@@ -60,13 +62,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const meta = categoryMeta[slug]
   if (!meta) return { title: 'Category Not Found' }
   return {
-    title: meta.name + ' in Natchez, MS | MissLouLocal',
+    title: meta.name + ' in Natchez, MS',
     description: meta.description,
     openGraph: {
       title: meta.name + ' in Natchez, MS | MissLouLocal',
       description: meta.description,
       url: 'https://www.missloulocal.com/category/' + slug,
       siteName: 'MissLouLocal',
+      images: ['/og.jpg'],
       locale: 'en_US',
       type: 'website',
     },
@@ -120,7 +123,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         '@type': 'LocalBusiness',
         name: biz.name,
         url: 'https://www.missloulocal.com/business/' + biz.slug,
-        ...(biz.address && { address: { '@type': 'PostalAddress', streetAddress: biz.address, addressLocality: biz.city || 'Natchez', addressRegion: biz.state || 'MS', addressCountry: 'US' } }),
+        ...(biz.address && { address: { '@type': 'PostalAddress', streetAddress: biz.address, addressLocality: placeOf(biz).city, addressRegion: placeOf(biz).state, addressCountry: 'US' } }),
         ...(biz.phone && { telephone: biz.phone }),
       },
     })),
@@ -178,6 +181,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </Link>
         </div>
       )}
+
+      {(slug === 'tours-attractions' || isDowntown) && <div style={{ padding: '16px 20px 0' }}><ToursCard /></div>}
 
       <div style={{ padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
         {sorted.length === 0 && (

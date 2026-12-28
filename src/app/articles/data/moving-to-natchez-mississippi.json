@@ -10,7 +10,7 @@
     },
     {
       "heading": "City and County Offices",
-      "body": "Natchez City Hall is at 124 S Pearl St, Natchez, MS 39120, and the phone number is (601) 445-7500. Google Maps lists the office as open Monday through Thursday from 8 AM to 5 PM and closed Friday through Sunday. The city has a Mayor and a Board of Aldermen. The Natchez-Adams County Chamber of Commerce connects people with area businesses, from hospitals to local dining establishments, and it hosts events throughout the year. That makes it a useful contact for anyone new to town."
+      "body": "Natchez City Hall is at 124 S Pearl St, Natchez, MS 39120, and the phone number is (601) 445-7500. City Hall is open Monday through Thursday from 8 AM to 5 PM and closed on weekends. Call to check Friday hours. The city has a Mayor and a Board of Aldermen. The Natchez-Adams County Chamber of Commerce connects people with area businesses, from hospitals to local dining establishments, and it hosts events throughout the year. That makes it a useful contact for anyone new to town."
     },
     {
       "heading": "Schools and Colleges",
@@ -36,7 +36,7 @@
     },
     {
       "q": "When is Natchez City Hall open?",
-      "a": "Google Maps lists Natchez City Hall, at 124 S Pearl St, as open Monday through Thursday from 8 AM to 5 PM and closed Friday through Sunday. Call (601) 445-7500 to confirm before you go."
+      "a": "Natchez City Hall, at 124 S Pearl St, is open Monday through Thursday from 8 AM to 5 PM and closed on weekends. Call (601) 445-7500 to check Friday hours before you go."
     },
     {
       "q": "What public school district serves Natchez?",
@@ -54,5 +54,11 @@
   "slug": "moving-to-natchez-mississippi",
   "topic_category": "living",
   "published_at": "2026-06-03T21:34:43.539Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/moving-to-natchez-mississippi.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/natchez-adams-county-airport/",
+    "https://www.nps.gov/natc/index.htm"
+  ]
 }

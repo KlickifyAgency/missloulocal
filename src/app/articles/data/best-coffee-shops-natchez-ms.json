@@ -50,5 +50,13 @@
   "slug": "best-coffee-shops-natchez-ms",
   "topic_category": "food",
   "published_at": "2026-09-14T08:00:12.762Z",
-  "verified_at": "2026-12-28"
+  "verified_at": "2026-12-28",
+  "image": "https://www.missloulocal.com/articles/best-coffee-shops-natchez-ms.jpg",
+  "sources": [
+    "Google Maps",
+    "https://visitnatchez.org/listing/donut-shop-2/",
+    "https://visitnatchez.org/listing/natchez-coffee-company/",
+    "https://visitnatchez.org/listing/steampunk-coffee-roasters-papi-y-papi/",
+    "https://visitnatchez.org/listing/white-turpin-house/"
+  ]
 }
